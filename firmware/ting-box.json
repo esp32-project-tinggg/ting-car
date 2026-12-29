@@ -1,0 +1,30 @@
+{
+  "name": "Ting Box",
+  "version": "0.2.11",
+  "chip": "ESP32-S3",
+  "flash_size": "16MB",
+  "available": true,
+  "parts": [
+    {
+      "file": "0.2.11/bootloader.bin",
+      "address": "0x0",
+      "size": 18960,
+      "sha256": "2e4bc358d52c446bbc82774e3085dd4de0b6d3fbfa515e9bd8622e87937b7ff8",
+      "update": false
+    },
+    {
+      "file": "0.2.11/partition-table.bin",
+      "address": "0x8000",
+      "size": 3072,
+      "sha256": "70a19043dd78a089b3c7081060c45db7f4c46283cf9b380707c4c83321ce2572",
+      "update": false
+    },
+    {
+      "file": "0.2.11/ting-box-0.2.11.bin",
+      "address": "0x10000",
+      "size": 693008,
+      "sha256": "412d0d3d47e31575d935fa4aca88a64e4d760f52ed53ffd7af8c83752ddadc20",
+      "update": true
+    }
+  ]
+}

@@ -1,0 +1,1185 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nạp firmware Ting Box · ngay trên trình duyệt</title><meta name="description" content="Nạp firmware Ting Box cho mạch ESP32-S3 ngay trên Chrome hoặc Edge, qua cáp USB: cắm cáp, bấm một nút. Cập nhật giữ nguyên cài đặt, hoặc cài lần đầu có sao lưu. Không cần cài phần mềm trên máy."><meta name="robots" content="index, follow"><meta name="theme-color" content="#ECE9E4"><link rel="canonical" href="https://car.tinggg.app/flash/"><meta property="og:type" content="website"><meta property="og:site_name" content="Ting Car"><meta property="og:url" content="https://car.tinggg.app/flash/"><meta property="og:title" content="Nạp firmware Ting Box · ngay trên trình duyệt"><meta property="og:description" content="Nạp firmware Ting Box cho mạch ESP32-S3 ngay trên Chrome hoặc Edge, qua cáp USB: cắm cáp, bấm một nút. Cập nhật giữ nguyên cài đặt, hoặc cài lần đầu có sao lưu. Không cần cài phần mềm trên máy."><link rel="icon" href="/favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Firmware Ting Box","applicationCategory":"UtilitiesApplication","operatingSystem":"ESP32-S3","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"VND"},"description":"Firmware Ting Box cho mạch ESP32-S3: nhận biển báo, cảnh báo và chỉ dẫn đường từ app dẫn đường rồi gửi sang app Ting Car trên iPhone; đọc cảm biến áp suất lốp và đầu đọc OBD. Nạp ngay trên Chrome hoặc Edge qua cáp USB.","url":"https://car.tinggg.app/flash/","publisher":{"@type":"Organization","name":"Ting","url":"https://tinggg.app"}}</script><style>@font-face{font-family:"Be Vietnam Pro-db5225744890f344";src:url("/_astro/fonts/31aa8be9d057642a.woff2") format("woff2");font-display:swap;unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-weight:400;font-style:normal;}@font-face{font-family:"Be Vietnam Pro-db5225744890f344";src:url("/_astro/fonts/a715f14776898b94.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}@font-face{font-family:"Be Vietnam Pro-db5225744890f344";src:url("/_astro/fonts/97018b5fd67b69fe.woff2") format("woff2");font-display:swap;unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-weight:500;font-style:normal;}@font-face{font-family:"Be Vietnam Pro-db5225744890f344";src:url("/_astro/fonts/c1d641e8d4932a43.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:500;font-style:normal;}@font-face{font-family:"Be Vietnam Pro-db5225744890f344";src:url("/_astro/fonts/490fa420bd1bb3bb.woff2") format("woff2");font-display:swap;unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-weight:600;font-style:normal;}@font-face{font-family:"Be Vietnam Pro-db5225744890f344";src:url("/_astro/fonts/5bcfe70d5128abce.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:600;font-style:normal;}@font-face{font-family:"Be Vietnam Pro-db5225744890f344";src:url("/_astro/fonts/3ef5ec63b509fce7.woff2") format("woff2");font-display:swap;unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-weight:700;font-style:normal;}@font-face{font-family:"Be Vietnam Pro-db5225744890f344";src:url("/_astro/fonts/ea349691292617c4.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:700;font-style:normal;}@font-face{font-family:"Be Vietnam Pro-db5225744890f344";src:url("/_astro/fonts/a6f20794d1c624d3.woff2") format("woff2");font-display:swap;unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-weight:800;font-style:normal;}@font-face{font-family:"Be Vietnam Pro-db5225744890f344";src:url("/_astro/fonts/88408a0a6b7b5150.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:800;font-style:normal;}@font-face{font-family:"Be Vietnam Pro-db5225744890f344 fallback: Arial";src:local("Arial");font-display:swap;font-weight:400;font-style:normal;size-adjust:103.1851%;ascent-override:96.9132%;descent-override:25.682%;line-gap-override:0%;}@font-face{font-family:"Be Vietnam Pro-db5225744890f344 fallback: Arial";src:local("Arial");font-display:swap;font-weight:400;font-style:normal;size-adjust:103.1851%;ascent-override:96.9132%;descent-override:25.682%;line-gap-override:0%;}@font-face{font-family:"Be Vietnam Pro-db5225744890f344 fallback: Arial";src:local("Arial");font-display:swap;font-weight:500;font-style:normal;size-adjust:103.1851%;ascent-override:96.9132%;descent-override:25.682%;line-gap-override:0%;}@font-face{font-family:"Be Vietnam Pro-db5225744890f344 fallback: Arial";src:local("Arial");font-display:swap;font-weight:500;font-style:normal;size-adjust:103.1851%;ascent-override:96.9132%;descent-override:25.682%;line-gap-override:0%;}@font-face{font-family:"Be Vietnam Pro-db5225744890f344 fallback: Arial";src:local("Arial");font-display:swap;font-weight:600;font-style:normal;size-adjust:103.1851%;ascent-override:96.9132%;descent-override:25.682%;line-gap-override:0%;}@font-face{font-family:"Be Vietnam Pro-db5225744890f344 fallback: Arial";src:local("Arial");font-display:swap;font-weight:600;font-style:normal;size-adjust:103.1851%;ascent-override:96.9132%;descent-override:25.682%;line-gap-override:0%;}@font-face{font-family:"Be Vietnam Pro-db5225744890f344 fallback: Arial Bold";src:local("Arial Bold");font-display:swap;font-weight:700;font-style:normal;size-adjust:95.8372%;ascent-override:104.3436%;descent-override:27.651%;line-gap-override:0%;}@font-face{font-family:"Be Vietnam Pro-db5225744890f344 fallback: Arial Bold";src:local("Arial Bold");font-display:swap;font-weight:700;font-style:normal;size-adjust:95.8372%;ascent-override:104.3436%;descent-override:27.651%;line-gap-override:0%;}@font-face{font-family:"Be Vietnam Pro-db5225744890f344 fallback: Arial Bold";src:local("Arial Bold");font-display:swap;font-weight:800;font-style:normal;size-adjust:95.8372%;ascent-override:104.3436%;descent-override:27.651%;line-gap-override:0%;}@font-face{font-family:"Be Vietnam Pro-db5225744890f344 fallback: Arial Bold";src:local("Arial Bold");font-display:swap;font-weight:800;font-style:normal;size-adjust:95.8372%;ascent-override:104.3436%;descent-override:27.651%;line-gap-override:0%;}:root{--font-sans:"Be Vietnam Pro-db5225744890f344","Be Vietnam Pro-db5225744890f344 fallback: Arial","Be Vietnam Pro-db5225744890f344 fallback: Arial Bold",system-ui,sans-serif;}</style><link rel="preload" href="/_astro/fonts/31aa8be9d057642a.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/_astro/fonts/a715f14776898b94.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/_astro/fonts/a6f20794d1c624d3.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/_astro/fonts/88408a0a6b7b5150.woff2" as="font" type="font/woff2" crossorigin><style>/* Trang Ting Car. Nền giấy, xanh than và vàng của Ting; ba màu thẻ (xanh, cam, đỏ) lấy đúng từ app. */
+:root {
+  --paper: #ECE9E4; --paper-2: #F6F4F0; --ink: #1C1E22; --navy: #1E2A44; --night: #0E1320; --muted: #545A63;
+  --line: rgba(28, 30, 34, .16); --yellow: #F5C400; --yellow-hi: #FFE14A; --red: #A3152A;
+  --num: ui-rounded, "SF Pro Rounded", var(--font-sans);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--font-sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, figure, fieldset { margin: 0; padding: 0; border: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+img, svg { display: block; }
+.wrap { width: 100%; max-width: 1160px; margin-inline: auto; padding-inline: 20px; }
+:focus-visible { outline: 3px solid #2F6BFF; outline-offset: 3px; border-radius: 8px; }
+h1, h2 { font-weight: 800; letter-spacing: -.025em; text-wrap: balance; color: var(--navy); }
+h1 { font-size: clamp(34px, 5.4vw, 62px); line-height: 1.12; }
+h2 { font-size: clamp(27px, 3.6vw, 42px); line-height: 1.18; }
+h3 { font-size: 20px; font-weight: 700; line-height: 1.35; }
+h3 + p { margin-top: 5px; }
+main > section { padding-block: clamp(56px, 8vw, 104px); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 50px; padding: 0 22px; border-radius: 14px; font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap; }
+.btn svg { width: 19px; height: 19px; margin-top: -3px; }
+.btn.yellow { background: var(--yellow); color: var(--ink); }
+.btn.yellow:hover { background: var(--yellow-hi); }
+.btn.dark { background: var(--navy); color: #fff; }
+.btn.soon { border: 1.5px solid var(--line); color: var(--muted); }
+.btn.line { border: 1.5px solid rgba(255, 255, 255, .35); color: #fff; }
+
+/* thanh đầu */
+.bar { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 16px; }
+.me { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; color: var(--navy); text-decoration: none; white-space: nowrap; }
+.me img { width: 32px; height: 32px; border-radius: 8px; }
+.bar nav { display: flex; gap: clamp(14px, 3vw, 30px); font-size: 15.5px; font-weight: 600; }
+.bar nav a { text-decoration: none; padding: 10px 0; white-space: nowrap; }
+.bar nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+/* mở đầu */
+main > .hero { padding-block: clamp(36px, 5vw, 64px) clamp(48px, 6vw, 80px); }
+.say { display: grid; grid-template-columns: 1.62fr 1fr; gap: 24px 56px; align-items: end; margin-bottom: clamp(28px, 4vw, 44px); }
+.say p { color: var(--muted); font-size: 18px; }
+.say .btn { padding: 0 18px; }
+.say .go { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+/* màn hình CarPlay mô phỏng, bố cục theo ảnh chụp trên xe thật. Mọi cỡ trong màn hình tính theo bề ngang của nó (cqw) */
+.drive { display: grid; grid-template-columns: minmax(0, 1fr) 272px; gap: 36px; align-items: center; }
+.bezel { background: #07090E; border-radius: 34px; padding: 14px; box-shadow: 0 30px 60px -24px rgba(14, 19, 32, .55); }
+.bezel > .screen { container-type: inline-size; }
+.screen { position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 100 / 61.4; background: radial-gradient(90% 120% at 78% 0%, #2B3486, transparent 70%), linear-gradient(160deg, #101A4A, #0A1030 55%, #1B1550); color: #fff; font-family: var(--num); }
+.dock, .map, .side { position: absolute; top: 1.2cqw; bottom: 1.2cqw; }
+.dock { left: 1.1cqw; width: 8.4cqw; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 1.6cqw 0 1.8cqw; border-radius: 2.4cqw; background: rgba(6, 9, 26, .5); }
+.dock b { font-size: 2.3cqw; font-weight: 700; line-height: 1; }
+.bars { display: flex; align-items: flex-end; gap: .35cqw; height: 2cqw; }
+.bars i { width: .62cqw; height: 40%; border-radius: .2cqw; background: #fff; } .bars i:nth-child(2) { height: 60%; } .bars i:nth-child(3) { height: 80%; } .bars i:nth-child(4) { height: 100%; }
+.bars em { font: 600 1.9cqw/1 var(--num); margin-left: .3cqw; }
+.cell { width: 3.6cqw; }
+.app { display: grid; place-items: center; width: 5.9cqw; height: 5.9cqw; border-radius: 1.4cqw; background: var(--c); }
+.app svg { width: 74%; }
+.grid { width: 4.4cqw; }
+
+.map { left: 10.6cqw; width: 41.8cqw; border-radius: 2.4cqw; overflow: hidden; background: #0B2C55; }
+.map > svg { width: 100%; height: 100%; }
+.map .lake { fill: #08213F; }
+.map .street path { stroke: #1D4C84; stroke-width: 9; }
+.map .lane { fill: none; stroke: #143B6B; stroke-width: 5; }
+.map .road { fill: none; stroke: #3A6EA8; stroke-width: 26; }
+.map .route { fill: none; stroke: #7BE0F5; stroke-width: 12; stroke-linecap: round; }
+.map .spot { fill: #1B49E0; }
+.map text { font: 600 17px var(--num); fill: #E4EEFB; stroke: #0B2C55; stroke-width: 4; paint-order: stroke; }
+.map p { position: absolute; margin: 0; line-height: 1.15; white-space: nowrap; }
+.kmh { right: 1.3cqw; top: 1.3cqw; display: grid; place-content: center; justify-items: center; width: 8.8cqw; height: 8.8cqw; border-radius: 50%; background: #0C0F16; font-size: 1.75cqw; font-weight: 600; }
+.kmh b { font-size: 3.5cqw; line-height: 1; }
+.here { left: 50%; top: 73.4%; transform: translateX(-50%); padding: .5cqw 1.5cqw; border-radius: 1.2cqw; background: #1C74D4; font-size: 1.9cqw; font-weight: 700; }
+.maker { left: 1.8cqw; bottom: 8.6cqw; font-size: 2.1cqw; font-weight: 600; opacity: .86; text-shadow: 0 0 .6cqw #0B2C55; }
+.eta { left: 1.3cqw; right: 1.3cqw; bottom: 1.3cqw; display: flex; align-items: center; justify-content: center; gap: 1.8cqw; height: 6.4cqw; border-radius: 1.9cqw; background: rgba(9, 32, 66, .93); border: 1px solid rgba(140, 180, 230, .3); font-size: 2.5cqw; font-weight: 700; }
+.eta i { font-style: normal; color: #FF8C86; }
+
+.side { right: 1.1cqw; width: 45.3cqw; display: grid; grid-template-rows: 1fr 1fr auto; gap: 1.2cqw; }
+.guide, .music { min-height: 0; border-radius: 2.4cqw; background: linear-gradient(110deg, rgba(17, 22, 66, .95), rgba(52, 48, 128, .8)); }
+.guide { display: flex; align-items: center; gap: 2.4cqw; padding: 0 3cqw; }
+.guide .arrow { width: 5.4cqw; height: 5.4cqw; flex: none; }
+.guide p { min-width: 0; line-height: 1.25; }
+.guide b { display: block; font-size: 4.3cqw; }
+.guide span { display: block; font-size: 3.3cqw; font-weight: 600; white-space: nowrap; }
+.music { display: flex; align-items: center; gap: 4.4cqw; padding: 0 2.6cqw; }
+.music i { width: 9.6cqw; height: 9.6cqw; flex: none; border-radius: 1.4cqw; background: radial-gradient(circle at 50% 50%, #F5C400 0 14%, transparent 15%), linear-gradient(150deg, #3F7FC4, #8E5BB8 60%, #D8738B); }
+.music svg { flex: 1; min-width: 0; }
+
+/* thẻ Ting Car: 1u là đơn vị của ô CarPlay trong app, 78u chiều cao */
+.tile { --u: .534cqw; container-type: inline-size; position: relative; aspect-ratio: 720 / 300; border-radius: 2.4cqw; overflow: hidden; isolation: isolate; color: #fff; font-family: var(--num); background: radial-gradient(42% 100% at 100% 0%, rgba(95, 240, 208, .36), transparent), linear-gradient(to top right, #0A1430, #0F3F66, #0F7672); }
+.tile::before, .tile::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .6s; }
+.tile::before { background: radial-gradient(42% 100% at 100% 0%, rgba(255, 210, 122, .36), transparent), linear-gradient(to top right, #1E1430, #7A3A12, #BF6C10); }
+.tile::after { background: radial-gradient(42% 100% at 100% 0%, rgba(255, 138, 122, .36), transparent), linear-gradient(to top right, #2A0710, #8C1023, #C9242F); }
+.rays { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: .07; }
+[data-mood="alert"] .tile::before, [data-mood="over"] .tile::after { opacity: 1; }
+[data-mode="tyre"] .tile::before, [data-mode="tyre"] .tile::after { opacity: 0; }
+[data-mode="tyre"][data-low] .tile::after { opacity: 1; }
+
+.v { position: absolute; inset: 0; display: none; }
+[data-mode="nav"] .v-nav, [data-mode="tyre"] .v-tyre { display: block; }
+[data-mode="split"] .v-split, [data-mode="both"]:not([data-wide]) .v-split, [data-mode="both"][data-wide] .v-near { display: flex; }
+.tile p, .tile b { font-weight: 700; line-height: 1.12; white-space: nowrap; }
+.sign { flex: none; display: grid; place-items: center; width: var(--d); height: var(--d); border-radius: 50%; background: #fff; border: calc(var(--d) * .105) solid #E5484D; color: #14161A; font-size: calc(var(--d) * .45); letter-spacing: -.03em; }
+.arrow { flex: none; fill: none; stroke: currentColor; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+.arrow .tip { fill: currentColor; stroke: none; }
+[data-right] .arrow { transform: scaleX(-1); }
+.glyph { flex: none; fill: currentColor; }
+/* dòng to: cảnh báo, không có thì chỗ rẽ */
+.drive:not([data-alert]) [data-icon], [data-alert] .dist .arrow, [data-alert] .top .arrow { display: none; }
+/* dòng nhỏ: chỗ rẽ sau cảnh báo, báo quá tốc độ, không thì đường đang đi */
+.next, .along, .fast { display: none !important; }
+[data-alert] .next, [data-over]:not([data-alert]) .fast, .drive:not([data-alert]):not([data-over]) .along { display: flex !important; }
+.next, .along, .fast { align-items: center; gap: calc(5 * var(--u)); font-size: var(--f); min-width: 0; }
+.next .arrow { width: calc(var(--f) * 1.25); height: calc(var(--f) * 1.25); }
+.glyph { width: calc(var(--f) * 1.15); height: calc(var(--f) * 1.15); }
+.next span, .along span { font-weight: 600; opacity: .85; overflow: hidden; text-overflow: ellipsis; }
+.along em { margin-left: auto; font-style: normal; opacity: .8; }
+.dist { display: flex; align-items: center; gap: calc(5 * var(--u)); }
+.name { font-weight: 500 !important; opacity: .92; margin-top: calc(1 * var(--u)); }
+.name span { display: block; overflow: hidden; text-overflow: ellipsis; }
+.row { display: flex; align-items: center; }
+.what { min-width: 0; flex: 1; }
+
+.v-nav .row { position: absolute; inset: 0 calc(7 * var(--u)) calc(22 * var(--u)) calc(9 * var(--u)); gap: calc(9 * var(--u)); }
+.v-nav .sign { --d: calc(42 * var(--u)); }
+.v-nav .dist { font-size: calc(21 * var(--u)); }
+.v-nav .dist .arrow { width: calc(21 * var(--u)); height: calc(21 * var(--u)); }
+.v-nav .dist img { width: calc(19 * var(--u)); height: calc(19 * var(--u)); }
+.v-nav .name { font-size: calc(12 * var(--u)); }
+.strip { --f: calc(12.5 * var(--u)); position: absolute; left: 0; right: 0; bottom: 0; height: calc(22 * var(--u)); padding: 0 calc(10 * var(--u)); display: flex; align-items: center; background: rgba(0, 0, 0, .24); }
+.strip p { flex: 1; }
+[data-alert] .v-nav .row { bottom: calc(29 * var(--u)); }
+[data-alert] .v-nav .sign { --d: calc(40 * var(--u)); }
+[data-alert] .strip { height: calc(26 * var(--u)); padding-top: calc(6 * var(--u)); }
+.line { position: absolute; left: calc(9 * var(--u)); right: calc(9 * var(--u)); top: 0; height: calc(2.5 * var(--u)); border-radius: 9px; transform: translateY(-50%); background: rgba(255, 255, 255, .3); border-right: calc(1.6 * var(--u)) solid #fff; }
+.line i { position: absolute; inset: 0 auto 0 0; width: calc(var(--done, .3) * 100%); border-radius: inherit; background: #fff; }
+.line img { position: absolute; left: calc(var(--done, .3) * 100%); top: 50%; width: calc(13 * var(--u)); height: calc(23.3 * var(--u)); transform: translate(-50%, -50%) rotate(90deg); }
+.drive:not([data-alert]) .line { display: none; }
+
+.v-near .main { flex: 1; min-width: 0; padding: 0 calc(2 * var(--u)) 0 calc(7 * var(--u)); display: flex; flex-direction: column; justify-content: center; gap: calc(5 * var(--u)); --f: calc(12 * var(--u)); }
+.v-near .row { gap: calc(5 * var(--u)); }
+.v-near .sign { --d: calc(36 * var(--u)); }
+.v-near .dist { font-size: calc(19 * var(--u)); gap: calc(3 * var(--u)); }
+.v-near .dist .arrow { width: calc(17 * var(--u)); height: calc(17 * var(--u)); }
+.v-near .dist img { width: calc(16 * var(--u)); height: calc(16 * var(--u)); }
+.v-near .name { font-size: calc(12 * var(--u)); }
+.v-near .next, .v-near .along, .v-near .fast { gap: calc(4 * var(--u)); }
+
+.half, .slim { flex: none; background: rgba(0, 0, 0, .17); transition: background .4s; }
+[data-low] .half, [data-low] .slim { background: #B3121F; }
+.slim { width: calc(40 * var(--u)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(2 * var(--u)); }
+.slim .car { height: calc(50 * var(--u)); }
+[data-low] .slim .car { height: calc(36 * var(--u)); }
+.bad { display: none; text-align: center; font-size: calc(9 * var(--u)); }
+[data-low] .bad { display: block; }
+.bad b { display: block; width: fit-content; margin: 0 auto calc(1.5 * var(--u)); padding: 0 calc(3 * var(--u)); border-radius: calc(3 * var(--u)); background: #fff; color: #B3121F; font-size: calc(14 * var(--u)); }
+.tyres rect { fill: #3FD26B; }
+[data-low] .tyres .rrw { fill: #FF3B30; }
+
+.v-split .main { flex: 1; min-width: 0; padding: 0 calc(3 * var(--u)) 0 calc(9 * var(--u)); display: flex; flex-direction: column; justify-content: center; }
+.top { display: flex; align-items: center; gap: calc(6 * var(--u)); }
+.v-split .sign { --d: calc(32 * var(--u)); }
+.v-split .top img { width: calc(24 * var(--u)); height: calc(24 * var(--u)); }
+.v-split .top .arrow { width: calc(25 * var(--u)); height: calc(25 * var(--u)); }
+.v-split .dist { font-size: calc(19 * var(--u)); }
+.v-split .name { font-size: calc(11 * var(--u)); font-weight: 600 !important; margin: 0; }
+.half { position: relative; width: calc(94 * var(--u)); }
+.tyres .t { position: absolute; font-weight: 700; line-height: 1; text-align: center; }
+.half .car { position: absolute; left: 50%; top: 50%; height: calc(47 * var(--u)); transform: translate(-50%, -50%); }
+.half .t { width: calc(32 * var(--u)); font-size: calc(16.5 * var(--u)); }
+.half .fl, .half .rl { left: calc(2 * var(--u)); } .half .fr, .half .rr { right: calc(2 * var(--u)); }
+.half .fl, .half .fr { top: 27%; } .half .rl, .half .rr { top: 57%; }
+.half em { position: absolute; left: 0; right: 0; bottom: calc(5 * var(--u)); text-align: center; font: 700 calc(11 * var(--u))/1 var(--num); opacity: 0; }
+[data-low] .half em { opacity: 1; }
+[data-low] .half .car { top: 42%; } [data-low] .half .fl, [data-low] .half .fr { top: 19%; } [data-low] .half .rl, [data-low] .half .rr { top: 49%; }
+[data-low] .half .rr { right: calc(3 * var(--u)); width: calc(27 * var(--u)); color: #B3121F; background: #fff; border-radius: calc(4 * var(--u)); padding: calc(1.5 * var(--u)) 0; margin-top: calc(-1.5 * var(--u)); font-size: calc(14.5 * var(--u)); }
+
+.v-tyre .car { position: absolute; left: 50%; top: 50%; height: calc(64 * var(--u)); transform: translate(-50%, -50%); }
+.v-tyre .t { width: calc(58 * var(--u)); font-size: calc(20 * var(--u)); }
+.v-tyre .t u { text-decoration: none; }
+.v-tyre small { display: block; font-size: calc(10 * var(--u)); font-weight: 500; opacity: .8; margin-top: calc(2 * var(--u)); }
+.v-tyre .fl, .v-tyre .rl { left: calc(9 * var(--u)); } .v-tyre .fr, .v-tyre .rr { right: calc(9 * var(--u)); }
+.v-tyre .fl, .v-tyre .fr { top: 7%; } .v-tyre .rl, .v-tyre .rr { top: 54%; }
+[data-low] .v-tyre .rr { color: #8C1023; background: #fff; border-radius: calc(6 * var(--u)); padding: calc(2 * var(--u)) 0; margin-top: calc(-2 * var(--u)); }
+.zoom { display: none; }
+
+.knobs { display: flex; flex-direction: column; gap: 20px; }
+.knobs legend { font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 7px; padding: 0; }
+.knobs input { position: absolute; opacity: 0; width: 100%; height: 100%; inset: 0; margin: 0; cursor: pointer; }
+.knobs label { position: relative; display: block; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; border-radius: 12px; background: rgba(30, 42, 68, .09); padding: 3px; }
+.seg span { display: grid; place-items: center; min-height: 40px; padding: 0 13px; border-radius: 9px; font-size: 15px; font-weight: 600; white-space: nowrap; }
+.seg input:checked + span { background: #fff; color: var(--navy); box-shadow: 0 1px 4px rgba(30, 42, 68, .18); }
+.dots { display: grid; grid-template-columns: repeat(5, 32px); gap: 2px 14px; }
+.dots span { display: block; width: 32px; height: 32px; margin: 7px 0; border-radius: 50%; background: var(--c); border: 1px solid rgba(28, 30, 34, .28); }
+.dots input:checked + span { box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--navy); }
+.knobs input:focus-visible + span { outline: 3px solid #2F6BFF; outline-offset: 3px; }
+.under { display: flex; flex-direction: column-reverse; gap: 14px; margin-top: 22px; }
+.acts { display: flex; gap: 8px; }
+.acts button { flex: 1; white-space: nowrap; min-height: 46px; padding: 0 16px; border-radius: 12px; border: 1.5px solid var(--line); background: none; font: 600 15px var(--font-sans); color: var(--ink); cursor: pointer; }
+.acts button:hover { border-color: var(--ink); }
+.acts [aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.note { font-size: 14px; color: var(--muted); }
+
+/* ba chỗ xem */
+main > .places { padding-top: clamp(32px, 5vw, 64px); }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; margin-top: 36px; align-items: end; }
+.trio img { width: 100%; height: auto; }
+.trio figcaption { margin-top: 18px; min-height: 112px; }
+.trio p, .start p { color: var(--muted); }
+
+/* quá tốc độ */
+.over { background: var(--red); color: #fff; }
+.over .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 60px; align-items: center; }
+.over h2 { color: #fff; }
+.over img { width: 100%; height: auto; filter: drop-shadow(0 24px 30px rgba(40, 0, 8, .45)); }
+.over p { margin-top: 16px; color: #FFE3E1; }
+.listen { margin-top: 20px; }
+.over .listen p { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: #fff; }
+.hear { display: flex; flex-wrap: wrap; gap: 10px; }
+.hear button { display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 17px 0 13px; border: 0; border-radius: 13px; background: #fff; color: #7A0F20; font: 700 15.5px var(--font-sans); cursor: pointer; }
+.hear button:hover { background: #FFEFEE; }
+.hear button.on { background: var(--yellow); color: var(--ink); }
+.hear svg { width: 18px; height: 18px; }
+
+/* trong app: mỗi phần một hàng, điện thoại đứng trên đường kẻ */
+.parts article { display: grid; grid-template-columns: 1fr 340px; gap: 40px clamp(40px, 9vw, 120px); align-items: center; border-bottom: 1px solid var(--line); padding-top: 56px; }
+.parts article:nth-of-type(even) { grid-template-columns: 340px 1fr; }
+.parts article:nth-of-type(even) .tell { order: 1; }
+.tell { padding-bottom: 56px; max-width: 540px; }
+.tell h3 { font-size: clamp(23px, 2.6vw, 30px); font-weight: 800; letter-spacing: -.02em; line-height: 1.25; color: var(--navy); }
+.tell p { margin-top: 12px; color: var(--muted); font-size: 18px; }
+.tell ul { margin-top: 18px; }
+.tell li { position: relative; padding: 6px 0 6px 28px; }
+.tell li::before, .pair li::before { content: ""; position: absolute; left: 3px; top: 14px; width: 13px; height: 7px; border: solid var(--navy); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
+.phone { align-self: end; aspect-ratio: 1206 / 1560; overflow: hidden; border: 8px solid #07090E; border-bottom: 0; border-radius: 40px 40px 0 0; background: var(--night); }
+.phone img { width: 100%; height: auto; }
+
+/* có gì dùng được nấy */
+.need { background: var(--paper-2); }
+.need .wrap { display: grid; grid-template-columns: 1fr 1.7fr; gap: 32px 60px; align-items: center; }
+.need p { margin-top: 14px; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; }
+thead th { padding: 0 8px 12px; font-size: 15px; font-weight: 700; line-height: 1.3; vertical-align: bottom; color: var(--navy); }
+tbody tr { border-top: 1px solid var(--line); }
+tbody th { padding: 13px 12px 13px 0; text-align: left; font-weight: 600; line-height: 1.35; }
+small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
+tbody td { width: 19%; text-align: center; color: var(--muted); }
+td svg { width: 24px; height: 24px; margin-inline: auto; fill: none; stroke: #17803D; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Ting Box */
+.boxes { background: var(--navy); color: #fff; }
+.boxes h2 { color: #fff; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; margin-top: 36px; border-top: 1px solid rgba(255, 255, 255, .22); border-bottom: 1px solid rgba(255, 255, 255, .22); }
+.pair article { padding: 32px 0 36px; }
+.pair article + article { padding-left: 48px; border-left: 1px solid rgba(255, 255, 255, .22); }
+.pair article:first-child { padding-right: 48px; }
+.pair h3 { font-size: 26px; font-weight: 800; }
+.fit { color: #B9C3DA; }
+.price { font-size: clamp(34px, 4.4vw, 50px); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; color: var(--yellow); margin: 18px 0 16px; font-variant-numeric: tabular-nums; }
+.pair li { position: relative; padding: 7px 0 7px 28px; }
+.pair li::before { top: 15px; border-color: var(--yellow); }
+.buy { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 28px; }
+.buy p { flex: 1 1 380px; color: #D5DCEC; }
+
+/* lần đầu dùng */
+.start ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; margin-top: 34px; counter-reset: b; }
+.start li { counter-increment: b; border-top: 3px solid var(--navy); padding-top: 16px; }
+.start h3::before { content: counter(b) ". "; }
+
+/* hỏi đáp */
+main > .faq { display: grid; grid-template-columns: 1fr 2.2fr; gap: 24px 48px; padding-top: 0; }
+details { border-top: 1px solid var(--line); }
+details:last-child { border-bottom: 1px solid var(--line); }
+summary { position: relative; padding: 17px 44px 17px 0; font-weight: 700; font-size: 18px; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; position: absolute; right: 8px; top: 24px; width: 10px; height: 10px; border: solid var(--navy); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform .2s; }
+[open] > summary::after { transform: translateY(5px) rotate(225deg); }
+details p { padding: 0 44px 20px 0; color: var(--muted); }
+
+footer { border-top: 1px solid var(--line); padding: 32px 0 44px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 14px 0; font-size: 15.5px; }
+footer nav a { padding: 7px 0; }
+.fine { font-size: 14px; color: var(--muted); max-width: 70ch; }
+
+@media (max-width: 860px) {
+  .say, .over .wrap, .need .wrap, .trio, .start ol, main > .faq { grid-template-columns: 1fr; }
+  .say { align-items: start; }
+  .bezel { padding: 9px; border-radius: 26px; margin-inline: -8px; }
+  .screen { border-radius: 18px; }
+  .trio figcaption { min-height: 0; }
+  .trio { gap: 40px; }
+  .pair { grid-template-columns: 1fr; }
+  .pair article + article { padding-left: 0; border-left: 0; border-top: 1px solid rgba(255, 255, 255, .22); }
+  .pair article:first-child { padding-right: 0; }
+}
+/* điện thoại: chữ trước, hình sau */
+@media (max-width: 760px) {
+  .parts article, .parts article:nth-of-type(even) { grid-template-columns: 1fr; gap: 28px; padding-top: 40px; }
+  .parts article:nth-of-type(even) .tell { order: 0; }
+  .tell { padding-bottom: 0; }
+  .phone { width: min(300px, 84%); margin-inline: auto; }
+  thead th { padding-inline: 4px; font-size: 14px; }
+  tbody th { font-size: 16px; }
+}
+/* bảng chọn xuống dưới màn hình */
+@media (max-width: 1040px) {
+  .drive { display: block; }
+  .panel { margin-top: 22px; }
+  .knobs { flex-direction: row; flex-wrap: wrap; align-items: end; gap: 18px 28px; }
+  .seg { display: flex; }
+  .dots { display: flex; gap: 6px; }
+  .under { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 16px; }
+}
+/* điện thoại: màn hình xe thật thì chữ quá nhỏ, thêm thẻ phóng to ở dưới */
+@media (max-width: 640px) {
+  .zoom { display: block; margin: 16px -8px 0; }
+  .zoom > p { margin-bottom: 7px; font-size: 14px; font-weight: 600; color: var(--muted); padding-left: 8px; }
+  .zoom .tile { border-radius: 22px; }
+  .bezel { margin-inline: -14px; padding: 7px; border-radius: 20px; }
+  .screen { border-radius: 14px; }
+}
+@media (max-width: 480px) {
+  .bar nav a:nth-child(-n+2) { display: none; }
+  .knobs fieldset { width: 100%; }
+  .seg label { flex: 1; }
+  .seg span { padding: 0 4px; font-size: 14px; }
+  .dots { justify-content: space-between; gap: 0; }
+  .dots span { width: 28px; height: 28px; margin: 9px 0; }
+  .go .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+/* Trang Nạp firmware Ting Box (car.tinggg.app/flash/): Web Serial + esptool-js, một cột, các bước gập lại.
+   Lấy máy nạp từ trang nạp của tinggg.app (landing/src/pages/flash.astro), rút gọn còn một mạch (Ting Box, ESP32-S3)
+   và lối nạp file .bin. car.css cũng nạp vào trang này: đừng đặt lớp trùng tên với nó (.bad, .seg, .row, .note… của nó
+   từng giấu mất ô báo lỗi). Màu theo car.css: giấy, xanh than, vàng; thêm xanh lá (xong) và hổ phách (cảnh báo). */
+:root { --green: #17985A; --amber: #B7791F; --mono: ui-monospace, "SF Mono", Menlo, monospace; --head: 62px; }
+
+main.nap { max-width: 800px; padding-block: clamp(24px, 4vw, 44px) 56px; }
+.nap-top { padding: 0 0 18px; }
+.crumb { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+.crumb a { text-decoration: none; }
+.nap-top h1 { font-size: clamp(32px, 4.4vw, 46px); line-height: 1.12; }
+.nap-top .lead { margin: 10px 0 0; font-size: 17px; color: var(--muted); }
+
+button { border: 0; font-family: inherit; }
+.linkbtn { font: inherit; font-weight: 600; color: var(--navy); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+code { font: .88em var(--mono); background: rgba(28,30,34,.07); padding: 1px 6px; border-radius: 6px; }
+
+/* hai lối: Firmware Ting Box / File .bin riêng */
+.tabs { display: inline-flex; gap: 4px; margin: 0 0 12px; padding: 4px; border-radius: 14px; background: rgba(28,30,34,.07); }
+.tab { font: 700 15px/1 var(--font-sans); color: var(--muted); background: none; border: 0; border-radius: 10px; padding: 11px 16px; cursor: pointer; }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(28,30,34,.14); }
+.tab:disabled { cursor: not-allowed; opacity: .6; }
+
+/* các bước gập lại */
+.wz { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.wz-step { background: var(--paper-2); border: 1px solid var(--line); border-radius: 16px; scroll-margin-top: calc(var(--head) + 12px); transition: border-color .2s, box-shadow .2s; }
+.wz-step.open { border-color: rgba(30,42,68,.28); box-shadow: 0 8px 28px rgba(30,42,68,.08); }
+.wz-step[hidden] { display: none; }
+.wz-head { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 14px 10px 16px; }
+.wz-step.done .wz-head { cursor: pointer; }
+.wz-n { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: #fff; font: 800 15px/1 var(--font-sans); }
+.wz-n svg { display: none; width: 16px; height: 16px; }
+.wz-step.done .wz-n { background: var(--green); }
+.wz-step.done .wz-n span { display: none; }
+.wz-step.done .wz-n svg { display: block; }
+.wz-step.todo .wz-n { background: var(--paper); color: var(--muted); }
+.wz-t { flex: none; font-size: 18px; font-weight: 800; letter-spacing: -.01em; color: var(--navy); }
+.wz-step.todo .wz-t { color: var(--muted); }
+.wz-sum { flex: 1; min-width: 0; font-size: 15px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wz-step.open .wz-sum, .wz-step.todo .wz-sum { visibility: hidden; }
+.wz-edit { flex: none; display: none; font: 600 14px/1 var(--font-sans); color: var(--navy); background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+.wz-edit:hover { background: #fff; }
+.wz-edit:disabled { opacity: .5; cursor: not-allowed; }
+.wz-step.done .wz-edit { display: block; }
+.wz-head .badge { margin-left: auto; }
+.wz-step:not(.open) .wz-head .badge { display: none; }
+.wz-body { padding: 0 16px 18px; }
+.wz-body[hidden] { display: none; }
+.wz-foot { margin: 12px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+
+.tip { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.tip[hidden] { display: none; }
+.tip svg { width: 17px; height: 17px; flex: none; margin-top: 1px; color: var(--navy); }
+.warnote { color: #7a5900; }
+.warnote svg { color: var(--amber); }
+
+/* bước Đúng mạch: những thứ cần có, rồi nút xác nhận */
+.need-list { display: grid; gap: 9px; margin: 2px 0 0; font-size: 15.5px; }
+.need-list li { position: relative; padding-left: 29px; }
+.need-list li::before { content: ""; position: absolute; left: 0; top: 2px; width: 19px; height: 19px; border-radius: 50%; background: var(--navy) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12.5 4 4L18 8"/></svg>') center / 12px no-repeat; }
+.intro { margin: 0 0 12px; font-size: 15.5px; }
+.check-go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.check-go .btn { min-height: 46px; padding: 0 22px; }
+
+/* lối file: ô kéo thả, thông tin file */
+.drop { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 70px; padding: 12px 16px; border: 1.5px dashed rgba(30,42,68,.35); border-radius: 12px; background: var(--paper); color: var(--muted); font-size: 15px; text-align: center; cursor: pointer; transition: border-color .15s, background .15s; }
+.drop:hover, .drop.drag, .drop:focus-within { border-color: var(--navy); background: #fff; }
+.drop b { color: var(--navy); }
+.drop svg { width: 22px; height: 22px; flex: none; color: var(--navy); }
+.drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.drop input:disabled { cursor: not-allowed; }
+.file-info { display: grid; gap: 5px; margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); font-size: 14px; }
+.file-info[hidden] { display: none; }
+.file-info div { display: grid; grid-template-columns: 84px 1fr; gap: 10px; }
+.file-info div span { color: var(--muted); }
+.file-info b { font-weight: 650; overflow-wrap: anywhere; }
+.file-info.fail { gap: 4px; background: rgba(163,21,42,.08); border-color: rgba(163,21,42,.3); }
+.file-info.fail b { color: #9b2f2a; }
+.wz-next { justify-self: start; min-height: 44px; margin-top: 12px; padding: 0 22px; }
+.wz-next[hidden] { display: none; }
+
+/* bước Nạp */
+.badge { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; font-size: 13px; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+.badge i { width: 8px; height: 8px; border-radius: 50%; display: block; }
+.badge.ok { background: rgba(23,152,90,.12); color: #0f6e40; } .badge.ok i { background: var(--green); }
+.badge.soon { background: rgba(245,196,0,.24); color: #7a5900; } .badge.soon i { background: var(--yellow); }
+.badge.test { background: rgba(30,42,68,.1); color: var(--navy); } .badge.test i { background: var(--navy); }
+#setup[hidden], #run[hidden] { display: none; }
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.modes label { position: relative; display: grid; gap: 2px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--paper); cursor: pointer; transition: border-color .15s, background .15s; }
+.modes label:has(input:checked) { border-color: var(--navy); background: #fff; box-shadow: inset 0 0 0 1px var(--navy); }
+.modes label:has(input:focus-visible) { outline: 2px solid var(--navy); outline-offset: 2px; }
+.modes label:has(input:disabled) { opacity: .5; cursor: not-allowed; }
+.modes input { position: absolute; opacity: 0; pointer-events: none; }
+.modes b { font-size: 16px; }
+.modes span { font-size: 13.5px; color: var(--muted); }
+.backup { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; padding: 11px 13px; border-radius: 12px; background: rgba(245,196,0,.12); font-size: 14px; }
+.backup input { margin: 3px 0 0; width: 17px; height: 17px; accent-color: var(--navy); flex: none; }
+.backup[hidden] { display: none; }
+.cta { width: 100%; min-height: 54px; margin-top: 14px; font-size: 16.5px; }
+.hint { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); text-align: center; }
+.alert { margin: 0 0 12px; padding: 12px 14px; border-radius: 12px; font-size: 14.5px; display: flex; gap: 10px; }
+.alert[hidden] { display: none; }
+.alert p { margin: 0; }
+.alert svg { width: 19px; height: 19px; flex: none; margin-top: 2px; }
+.alert.warn { background: rgba(245,196,0,.16); border: 1px solid rgba(183,121,31,.3); } .alert.warn svg { color: var(--amber); }
+.alert.info { background: rgba(30,42,68,.06); border: 1px solid rgba(30,42,68,.14); } .alert.info svg { color: var(--navy); }
+
+.status-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; }
+.pct { display: flex; align-items: baseline; font-size: 48px; font-weight: 800; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--navy); }
+.pct small { font-size: 20px; font-weight: 700; color: var(--muted); margin-left: 2px; }
+.now { text-align: right; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.now b { display: block; color: var(--ink); font-size: 15.5px; font-weight: 700; }
+.pbar { height: 12px; border-radius: 999px; background: var(--paper); margin-top: 12px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
+.pbar > i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--navy), #3B5EA8); transition: width .25s ease; }
+.pbar.done > i { background: var(--green); }
+.pbar.err > i { background: var(--red); }
+.steps { margin: 14px 0 0; display: grid; gap: 2px; }
+.steps li { display: grid; grid-template-columns: 26px 1fr auto; gap: 12px; align-items: center; padding: 8px 4px; border-top: 1px solid var(--line); font-size: 15px; }
+.steps li:first-child { border-top: 0; }
+.steps li[hidden] { display: none; }
+.ic { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); color: var(--muted); }
+.ic svg { width: 15px; height: 15px; }
+.steps li .lbl { font-weight: 600; color: var(--muted); }
+.steps li .det { font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+.steps li.active .ic { background: var(--navy); color: #fff; }
+.steps li.active .lbl, .steps li.done .lbl { color: var(--ink); }
+.steps li.done .ic { background: var(--green); color: #fff; }
+.steps li.error .ic { background: var(--red); color: #fff; }
+.steps li.error .lbl { color: var(--red); }
+.steps li.skip .lbl, .steps li.skip .det { opacity: .5; }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.device { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: 13.5px; color: var(--muted); }
+.device[hidden] { display: none; }
+.device b { color: var(--ink); font-weight: 600; font-family: var(--mono); font-size: 12.5px; }
+.result { margin-top: 14px; border-radius: 14px; padding: 16px 18px; }
+.result[hidden] { display: none; }
+.result h3 { font-size: 18px; display: flex; align-items: center; gap: 9px; color: var(--navy); }
+.result h3 svg { width: 22px; height: 22px; }
+.result p, .result li { font-size: 15px; margin-top: 6px; }
+.result ol, .result ul { margin: 8px 0 0; padding-left: 20px; list-style: revert; }
+.result.ok { background: rgba(23,152,90,.1); border: 1px solid rgba(23,152,90,.25); } .result.ok h3 { color: #0f6e40; }
+.result.fail { background: rgba(163,21,42,.08); border: 1px solid rgba(163,21,42,.25); } .result.fail h3 { color: #9b2f2a; }
+.result .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.result .btn { min-height: 40px; font-size: 14px; padding: 0 14px; border-radius: 11px; }
+details.log { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
+details.log:last-child { border-bottom: 0; }
+details.log summary::after { display: none; }
+details.log summary { padding: 0; cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--muted); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+details.log summary::-webkit-details-marker { display: none; }
+details.log pre { margin: 10px 0 0; max-height: 260px; overflow: auto; background: var(--night); color: #D9DEE8; border-radius: 12px; padding: 12px 14px; font: 12.5px/1.55 var(--mono); white-space: pre-wrap; word-break: break-all; }
+.copylog { font: 600 12.5px/1 var(--font-sans); padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); cursor: pointer; }
+
+/* khi trục trặc */
+.help { margin-top: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper-2); }
+.help summary { padding: 16px 44px 16px 18px; font-size: 16px; font-weight: 800; color: var(--navy); cursor: pointer; list-style: none; }
+.help summary::-webkit-details-marker { display: none; }
+.help:last-child { border-bottom: 1px solid var(--line); }
+.help summary::after { right: 20px; top: 20px; }
+.help .qa { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 18px 18px; }
+.help .qa > div { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.help h4 { font-size: 15.5px; font-weight: 700; margin-bottom: 4px; color: var(--navy); }
+.help p, .help li { padding: 0; font-size: 14.5px; color: var(--muted); margin: 0; }
+.help ul { margin: 4px 0 0; padding-left: 18px; list-style: revert; }
+
+@media (max-width: 700px) {
+  .help .qa { grid-template-columns: 1fr; }
+  .modes { grid-template-columns: 1fr; }
+  .wz-head { flex-wrap: wrap; padding: 10px 12px; gap: 4px 10px; min-height: 56px; }
+  .wz-sum { order: 3; flex: 1 0 100%; padding-left: 40px; white-space: normal; font-size: 14px; }
+  .wz-step.open .wz-sum, .wz-step.todo .wz-sum { display: none; }
+  .wz-body { padding: 0 12px 14px; }
+  .pct { font-size: 42px; }
+  .steps li { grid-template-columns: 24px 1fr; } .steps li .det { grid-column: 2; text-align: left; margin-top: -6px; }
+}
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } .pbar > i { transition: none; } }
+</style></head><body id="top"><header class="bar"><div class="wrap"><a class="me" href="/"><img src="/_astro/app-icon.BlX0rXNs_2rBcyR.webp" alt loading="eager" decoding="async" width="64" height="64">Ting Car</a><nav aria-label="Các phần của trang"><a href="/">Trang chủ</a><a href="/#ting-box">Ting Box</a><a href="/#hoi-dap">Hỏi đáp</a></nav></div></header><main class="wrap nap"><header class="nap-top"><p class="crumb"><a href="/">Ting Car</a> / Nạp firmware</p><h1>Nạp firmware Ting Box</h1><p class="lead">Cho mạch ESP32-S3, ngay trên Chrome hoặc Edge qua cáp USB. Không cần cài phần mềm trên máy.</p></header><div class="tabs" role="tablist" aria-label="Nạp gì"><button type="button" role="tab" class="tab" data-mode="board" aria-selected="true">Firmware Ting Box</button><button type="button" role="tab" class="tab" data-mode="file" aria-selected="false">File .bin riêng</button></div><ol class="wz"><!-- lối File: chọn file rồi Nạp --><li class="wz-step" data-wiz="file" id="tu-file"><div class="wz-head"><span class="wz-n" aria-hidden="true"><span>1</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="wz-t">File</span><span class="wz-sum" id="sum-file"></span><button type="button" class="wz-edit" data-edit="file">Đổi</button></div><div class="wz-body"><label class="drop" id="drop"><input type="file" id="file" accept=".bin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"></path></svg><span id="drop-t"><b>Chọn file .bin</b> hoặc kéo thả vào đây</span></label><div class="file-info" id="file-info" hidden></div><p class="wz-foot">Nhận file cho mọi mạch ESP32, ESP32-S3, C3…: ảnh đầy đủ (nạp ở 0x0) hoặc chỉ phần mềm. Trang lấy chip từ file và đối chiếu với mạch khi nạp.</p><p class="tip warnote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4.5M12 17.5v.5"/></svg><span>Chỉ nạp file từ nguồn bạn tin cậy. File không rời máy bạn.</span></p><button type="button" class="btn dark wz-next" id="file-next" hidden>Tiếp</button></div></li><!-- lối Firmware: Đúng mạch --><li class="wz-step" data-wiz="check" id="dung-mach"><div class="wz-head"><span class="wz-n" aria-hidden="true"><span>1</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="wz-t">Đúng mạch</span><span class="wz-sum" id="sum-check"></span><span class="badge" id="badge2"><i></i><span id="badge2-t"></span></span><button type="button" class="wz-edit" data-edit="check">Đổi</button></div><div class="wz-body"><p class="intro">Trang này nạp phần mềm <b>Ting Box</b>, loại dùng cho mọi xe. Bạn cần có:</p><ul class="need-list"><li>Mạch <b>ESP32-S3 có 16 MB flash</b>, ví dụ loại ghi N16R8.</li><li><b>Cáp USB truyền được dữ liệu</b>. Cáp chỉ để sạc thì máy tính không thấy mạch.</li><li>Máy tính có <b>Chrome</b> hoặc <b>Edge</b>.</li></ul><p class="tip warnote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4.5M12 17.5v.5"/></svg><span>Đừng nạp vào <b>Ting Box cho Mazda</b> hay màn HUD Ting. Các mạch đó dùng phần mềm khác, nạp bản này vào thì không còn chạy với màn hình nữa.</span></p><p class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg><span>Ting Box dùng cùng app Ting Car trên iPhone. App chưa có trên App Store, khi có Ting sẽ báo trong <a href="https://zalo.me/g/cmx8rrljb8wxfl5uehfn" target="_blank" rel="noopener">nhóm Zalo</a>.</span></p><div class="check-go"><button type="button" class="btn dark" id="confirm">Đúng, nạp tiếp</button></div></div></li><!-- Nạp --><li class="wz-step" data-wiz="nap" id="nap"><div class="wz-head"><span class="wz-n" aria-hidden="true"><span>2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="wz-t">Nạp</span><span class="wz-sum" id="sum-nap"></span><span class="badge" id="badge"><i></i><span id="badge-t"></span></span></div><div class="wz-body"><!-- trước khi nạp: chọn cách nạp + nút --><div id="setup"><div class="alert warn" id="soon" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4.5M12 17.5v.5"/></svg><p>Firmware Ting Box <b>chưa phát hành</b> trên trang này. Trong lúc chờ, bạn nạp file .bin ở tab <b>File .bin riêng</b>, hoặc hỏi trong <a href="https://zalo.me/g/cmx8rrljb8wxfl5uehfn" target="_blank" rel="noopener">nhóm Zalo của Ting</a>.</p></div><div class="alert warn" id="no-serial" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4.5M12 17.5v.5"/></svg><p>Trình duyệt này không nạp được. Bạn hãy mở trang bằng <b>Chrome</b> hoặc <b>Edge</b> trên máy tính (Safari và trình duyệt trên điện thoại chưa hỗ trợ).</p></div><div class="modes" role="radiogroup" aria-label="Cách nạp"><label><input type="radio" name="mode" value="update" checked><b>Cập nhật</b><span>Giữ nguyên cài đặt và thiết bị đã ghép. Nhanh.</span></label><label><input type="radio" name="mode" value="full"><b>Cài lần đầu</b><span>Xoá sạch rồi ghi đủ. Dùng cho mạch mới hoặc khi lỗi.</span></label></div><label class="backup" id="backup-row" hidden><input type="checkbox" id="backup" checked><span>Sao lưu toàn bộ bộ nhớ của mạch về máy trước khi xoá (nên bật, mất khoảng 3 phút).</span></label><button type="button" class="btn yellow cta" id="go" disabled><span id="go-t">Kết nối và nạp</span></button><p class="hint" id="need">Cần Chrome hoặc Edge trên máy tính, và cáp USB truyền dữ liệu.</p></div><!-- khi đang nạp / xong: tiến trình --><div id="run" hidden><div class="status-top"><div class="pct"><span id="pct">0</span><small>%</small></div><div class="now">Trạng thái<b id="now">Chưa bắt đầu</b></div></div><div class="pbar" id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bar-i"></i></div><div id="speed">&nbsp;</div><ul class="steps"><li data-step="connect"><span class="ic"></span><span class="lbl">Kết nối mạch</span><span class="det"></span></li><li data-step="chip"><span class="ic"></span><span class="lbl">Kiểm tra chip</span><span class="det"></span></li><li data-step="backup" hidden><span class="ic"></span><span class="lbl">Sao lưu</span><span class="det"></span></li><li data-step="download"><span class="ic"></span><span class="lbl">Tải và kiểm tra firmware</span><span class="det"></span></li><li data-step="erase" hidden><span class="ic"></span><span class="lbl">Xoá bộ nhớ</span><span class="det"></span></li><li data-step="write"><span class="ic"></span><span class="lbl">Ghi firmware</span><span class="det"></span></li><li data-step="verify"><span class="ic"></span><span class="lbl">Đối chiếu</span><span class="det"></span></li><li data-step="reset"><span class="ic"></span><span class="lbl">Khởi động lại</span><span class="det"></span></li></ul><div class="device" id="device" hidden></div><div class="result ok" id="ok" hidden><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span id="ok-t">Xong</span></h3><ul id="ok-steps"></ul><div class="acts"><button type="button" class="btn dark" id="again">Nạp mạch khác</button></div></div><div class="result fail" id="bad" hidden><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4.5M12 17.5v.5"/></svg><span id="bad-t">Chưa nạp được</span></h3><p id="bad-msg"></p><ul id="bad-hints"></ul><div class="acts"><button type="button" class="btn dark" id="retry">Thử lại</button><button type="button" class="btn soon" id="back">Quay lại</button></div></div><details class="log" id="logbox"><summary><span>Nhật ký</span><button type="button" class="copylog" id="copylog">Sao chép</button></summary><pre id="log"></pre></details></div></div></li></ol><details class="help"><summary>Gặp trục trặc?</summary><div class="qa"><div><h4>Không hiện cổng nào để chọn</h4><p>Dùng cáp USB truyền được dữ liệu (cáp chỉ để sạc thì không hiện). Cắm thẳng vào máy, tránh hub. Có thể cần cài driver CH340 hoặc CP2102 cho máy.</p></div><div><h4>Báo "Mạch không vào chế độ nạp"</h4><p>Giữ nút <b>BOOT</b> trên mạch, bấm <b>RESET</b> rồi thả BOOT, sau đó bấm Thử lại.</p></div><div><h4>Đang dừng giữa chừng</h4><p>Mạch vẫn nạp lại được. Cắm lại cáp rồi bấm Thử lại. Nếu mạch không lên nữa, chọn <b>Cài lần đầu</b>.</p></div><div><h4>Cần giúp</h4><p>Nhắn trong <a href="https://zalo.me/g/cmx8rrljb8wxfl5uehfn" target="_blank" rel="noopener">nhóm Zalo</a> hoặc <a href="https://www.facebook.com/groups/tinggg" target="_blank" rel="noopener">nhóm Facebook</a> của Ting, kèm nội dung ở phần Nhật ký.</p></div></div></details></main><footer><div class="wrap"><p class="me"><img src="/_astro/app-icon.BlX0rXNs_2rBcyR.webp" alt loading="lazy" decoding="async" width="64" height="64">Ting Car</p><nav aria-label="Liên kết cuối trang"><a href="/">Trang chủ</a><a href="https://tinggg.app">Loa Ting</a><a href="https://zalo.me/g/cmx8rrljb8wxfl5uehfn" target="_blank" rel="noopener">Nhóm Zalo</a><a href="https://www.facebook.com/groups/tinggg" target="_blank" rel="noopener">Nhóm Facebook</a><a href="https://tinggg.app/terms/">Điều khoản sử dụng</a><a href="https://tinggg.app/privacy/#ting-car">Chính sách bảo mật</a></nav><p class="fine">Nạp qua Web Serial, dùng esptool-js (Apache-2.0) và spark-md5 (MIT). Việc nạp diễn ra ngay trên máy bạn, trang không gửi gì đi.</p></div></footer><script src="/flash/vendor/spark-md5-3.0.2.min.js"></script><script type="module">
+import { ESPLoader, Transport } from "/flash/vendor/esptool-js-0.7.0.js";
+
+const $ = (id) => document.getElementById(id);
+const qs = (s) => document.querySelector(s);
+
+// một mạch: Ting Box, ESP32-S3
+const FAM = { name: "Ting Box", firmware: "Ting Box", chip: "ESP32-S3", chipId: 9, flash: "16MB", bootAt: 0, baud: 921600 };
+const BOARD_ID = "ting-box";
+
+const ICON = {
+  wait: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="3"/></svg>',
+  active: '<svg class="spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"/></svg>',
+  done: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg>',
+  skip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 12h12"/></svg>',
+};
+const WEIGHT = { connect: 3, chip: 3, backup: 30, download: 6, erase: 10, write: 46, verify: 0, reset: 2 };
+const STEP_NAMES = Object.keys(WEIGHT);
+
+// ---------- trạng thái
+let boxManifest = null, boxBase = null;     // /firmware/ting-box.json
+let manifest = null, manifestBase = null;   // bản đang dùng (box hoặc từ file)
+let running = false, testMode = false, usable = false;
+let picked = null, local = null, localErr = "";
+let confirmed = false;                       // bước Đúng mạch đã bấm
+let mode = "board";                          // "board" | "file"
+const isFile = () => mode === "file";
+const radio = (name) => document.querySelector(`input[name=${name}]:checked`)?.value;
+const ready = (m) => !!(m && m.available && Array.isArray(m.parts) && m.parts.length);
+const flashBytes = (s) => parseInt(s, 10) * 1048576;
+const fileChip = () => local ? { name: chipName(local.chip) } : null;
+
+// ---------- các bước gập lại
+const FLOWS = { board: ["check", "nap"], file: ["file", "nap"] };
+const ALL = ["file", "check", "nap"];
+let WIZ = FLOWS.board;
+let openId = "check";
+function wizDone(id) {
+  if (id === "file") return !!local;
+  if (id === "check") return confirmed;
+  return false;
+}
+const nextOpen = () => WIZ.find((id) => !wizDone(id)) || "nap";
+function paint() {
+  const reach = nextOpen();
+  for (const id of ALL) {
+    const el = document.querySelector(`[data-wiz="${id}"]`);
+    el.hidden = !WIZ.includes(id);
+    if (el.hidden) continue;
+    el.querySelector(".wz-n span").textContent = WIZ.indexOf(id) + 1;
+    const open = id === openId;
+    el.classList.toggle("open", open);
+    el.classList.toggle("done", wizDone(id) && !open);
+    el.classList.toggle("todo", !open && !wizDone(id) && WIZ.indexOf(id) > WIZ.indexOf(reach));
+    el.querySelector(".wz-body").hidden = !open;
+  }
+  $("sum-file").textContent = local ? local.name + " · " + chipName(local.chip) : "";
+  $("sum-check").textContent = confirmed ? "ESP32-S3 · đã xác nhận" : "";
+  const m = isFile() ? manifest : boxManifest;
+  $("sum-nap").textContent = isFile() ? (local ? local.label : "") : (ready(m) ? FAM.firmware + " " + m.version : "chưa phát hành");
+  document.querySelectorAll(".wz-edit, .tab").forEach((e) => e.disabled = running);
+  document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.mode === mode)));
+}
+function openStep(id) {
+  if (running) return;
+  const order = WIZ.indexOf(id), reach = WIZ.indexOf(nextOpen());
+  openId = order <= reach || wizDone(id) ? id : WIZ[reach];
+  paint();
+  const el = document.querySelector(`[data-wiz="${openId}"]`);
+  const top = el.getBoundingClientRect().top;
+  if (top < 60 || top > innerHeight * .6) el.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+const advance = () => openStep(nextOpen());
+async function setMode(m) {
+  if (running || m === mode) return;
+  mode = m;
+  WIZ = FLOWS[m];
+  await refresh();
+  openStep(nextOpen());
+}
+
+function updateGo() {
+  $("go").disabled = !(usable && "serial" in navigator && (confirmed || isFile())) || running;
+}
+const prog = {};
+
+// ---------- nhật ký
+const logEl = $("log");
+function log(line) {
+  const t = new Date().toLocaleTimeString("vi-VN", { hour12: false });
+  logEl.textContent += `[${t}] ${line}\n`;
+  if (logEl.textContent.length > 200000) logEl.textContent = logEl.textContent.slice(-150000);
+  logEl.scrollTop = logEl.scrollHeight;
+}
+let onTerminal = null;
+const terminal = { clean() {}, writeLine(s) { log(s); if (onTerminal) onTerminal(s); }, write(s) { if (s && s.trim()) log(s.trim()); } };
+$("copylog").addEventListener("click", (e) => {
+  e.preventDefault();
+  navigator.clipboard?.writeText(logEl.textContent).then(() => { e.target.textContent = "Đã sao chép"; setTimeout(() => e.target.textContent = "Sao chép", 1500); });
+});
+
+// ---------- hiển thị bước và phần trăm
+function stepEl(name) { return document.querySelector(`[data-step="${name}"]`); }
+function setStep(name, state, detail) {
+  const li = stepEl(name);
+  li.classList.remove("active", "done", "error", "skip");
+  if (state !== "wait") li.classList.add(state);
+  li.querySelector(".ic").innerHTML = ICON[state];
+  if (detail !== undefined) li.querySelector(".det").textContent = detail;
+  if (state === "done" || state === "skip") prog[name] = 1;
+  if (state === "active") $("now").textContent = li.querySelector(".lbl").textContent + "…";
+  render();
+}
+function setDetail(name, detail) { stepEl(name).querySelector(".det").textContent = detail; }
+function progress(name, frac) { prog[name] = Math.max(0, Math.min(1, frac)); render(); }
+function render() {
+  let total = 0, done = 0;
+  for (const s of STEP_NAMES) {
+    if (stepEl(s).hidden) continue;
+    total += WEIGHT[s];
+    done += WEIGHT[s] * (prog[s] || 0);
+  }
+  const p = total ? Math.floor(done / total * 100) : 0;
+  $("pct").textContent = p;
+  $("bar-i").style.width = p + "%";
+  $("bar").setAttribute("aria-valuenow", p);
+}
+function resetSteps(m, backup) {
+  stepEl("backup").hidden = !(m === "full" && backup);
+  stepEl("erase").hidden = m !== "full";
+  stepEl("download").querySelector(".lbl").textContent = isFile() ? "Kiểm tra file" : "Tải và kiểm tra firmware";
+  for (const s of STEP_NAMES) { prog[s] = 0; setStep(s, "wait", ""); }
+  $("bar").classList.remove("done", "err");
+  $("ok").hidden = $("bad").hidden = true;
+  $("device").hidden = true;
+  $("speed").innerHTML = "&nbsp;";
+  $("now").textContent = "Chưa bắt đầu";
+  render();
+}
+function showRun(on) { $("setup").hidden = on; $("run").hidden = !on; }
+const mb1 = (n) => (n / 1048576).toLocaleString("vi-VN", { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + " MB";
+function rate(bytes, ms) { if (ms < 500 || bytes <= 0) return ""; return (bytes / (ms / 1000) / 1024).toLocaleString("vi-VN", { maximumFractionDigits: 0 }) + " KB/s"; }
+function eta(remaining, bytes, ms) {
+  if (ms < 1500 || bytes <= 0) return "";
+  const s = Math.max(0, Math.round(remaining / (bytes / (ms / 1000))));
+  return s >= 60 ? `còn ≈ ${Math.floor(s / 60)} phút ${s % 60} giây` : `còn ≈ ${s} giây`;
+}
+function speedLine(text) { $("speed").textContent = text || " "; }
+
+// ---------- manifest + chọn lối, trạng thái nút
+async function refresh() {
+  WIZ = FLOWS[mode];
+  if (isFile()) {
+    manifest = local ? { name: local.name, version: local.label, chip: fileChip().name, flash_size: null, variant: "file", available: true, parts: local.parts } : null;
+    manifestBase = null;
+  } else {
+    manifest = boxManifest;
+    manifestBase = boxBase;
+  }
+  usable = ready(manifest);
+  // file chỉ có phần mềm: không có Cài lần đầu
+  const fullOff = isFile() && local?.kind === "app";
+  const fullEl = qs("input[name=mode][value=full]");
+  fullEl.disabled = fullOff || running;
+  if (fullOff && fullEl.checked) { qs("input[name=mode][value=update]").checked = true; }
+  $("backup-row").hidden = radio("mode") !== "full";
+  $("file-next").hidden = !local;
+
+  const m = isFile() ? manifest : boxManifest;
+  for (const [bId, tId] of [["badge", "badge-t"], ["badge2", "badge2-t"]]) {
+    const b = $(bId), bt = $(tId);
+    if (isFile()) { b.className = "badge " + (local ? "test" : "soon"); bt.textContent = local ? "Từ file" : "Chưa có file"; }
+    else if (ready(m)) { b.className = "badge " + (testMode ? "test" : "ok"); bt.textContent = testMode ? "Bản thử" : "Sẵn sàng " + m.version; }
+    else { b.className = "badge soon"; bt.textContent = "Chưa phát hành"; }
+  }
+  $("go-t").textContent = usable ? "Kết nối và nạp" : isFile() ? "Chọn file trước" : "Chưa phát hành";
+  $("soon").hidden = usable || isFile();
+  $("no-serial").hidden = "serial" in navigator;
+  updateGo();
+  paint();
+  return usable;
+}
+
+async function init() {
+  const q = new URLSearchParams(location.search);
+  let url = "/firmware/ting-box.json";
+  const t = q.get("manifest");
+  if (t) {
+    if (/^[\w\-./]+\.json$/.test(t) && !t.includes("//") && !t.includes("..")) { testMode = true; url = t; }
+    else log("Bỏ qua ?manifest không hợp lệ: chỉ nhận đường dẫn .json trên trang này.");
+  }
+  try {
+    const r = await fetch(url, { cache: "no-store" });
+    if (r.ok) { boxManifest = await r.json(); boxBase = new URL(url, location.href); }
+    else log("Không đọc được manifest (" + url + "): HTTP " + r.status);
+  } catch (e) { log("Không đọc được manifest (" + url + "): " + e.message); }
+  mode = (q.get("loai") === "file" || location.hash === "#file") ? "file" : "board";
+  WIZ = FLOWS[mode];
+  await refresh();
+  openId = nextOpen();
+  paint();
+}
+
+// ---------- Nạp file .bin riêng (lấy từ trang nạp của tinggg.app)
+const CHIPS = {
+  0: { name: "ESP32", boot: 0x1000 }, 2: { name: "ESP32-S2", boot: 0x1000 }, 5: { name: "ESP32-C3", boot: 0 },
+  9: { name: "ESP32-S3", boot: 0 }, 12: { name: "ESP32-C2", boot: 0 }, 13: { name: "ESP32-C6", boot: 0 },
+  16: { name: "ESP32-H2", boot: 0 }, 18: { name: "ESP32-P4", boot: 0x2000 }, 23: { name: "ESP32-C5", boot: 0 },
+};
+const MAX_FILE = 32 * 1048576;
+const u16 = (d, o) => d[o] | (d[o + 1] << 8);
+const u32 = (d, o) => (d[o] | (d[o + 1] << 8) | (d[o + 2] << 16) | (d[o + 3] << 24)) >>> 0;
+const cstr = (d, o, n) => { let e = o; while (e < o + n && d[e]) e++; return new TextDecoder().decode(d.subarray(o, e)); };
+const hex = (n) => "0x" + n.toString(16);
+const chipName = (id) => CHIPS[id]?.name || `chip mã ${id}`;
+function parseTable(d, o) {
+  const out = [];
+  for (let i = o; i + 32 <= d.length && i < o + 0xC00; i += 32) {
+    if (d[i] !== 0xAA || d[i + 1] !== 0x50) break;
+    out.push({ type: d[i + 2], subtype: d[i + 3], offset: u32(d, i + 4), size: u32(d, i + 8), label: cstr(d, i + 12, 16) });
+  }
+  return out;
+}
+function appInfo(d, o) {
+  if (d.length < o + 256 || d[o] !== 0xE9) return null;
+  if (u32(d, o + 32) !== 0xABCD5432) return null;
+  return { chip: u16(d, o + 12), version: cstr(d, o + 48, 32), project: cstr(d, o + 80, 32), time: cstr(d, o + 112, 16), date: cstr(d, o + 128, 16) };
+}
+function trimFF(d) { let n = d.length; while (n > 0 && d[n - 1] === 0xFF) n--; return d.subarray(0, Math.min(d.length, Math.ceil(n / 4096) * 4096)); }
+const findPart = (table, label) => table.find((p) => p.label === label);
+function parseImage(d, name) {
+  const fail = (m) => { throw new Error(m); };
+  if (d.length < 1024) fail("File quá nhỏ, không phải firmware ESP32.");
+  if (d.length > MAX_FILE) fail("File lớn hơn 32 MB, không vừa flash của mạch nào.");
+  const table = d.length > 0x8000 + 32 ? parseTable(d, 0x8000) : [];
+  if (table.length) {
+    const bootAt = [0, 0x1000, 0x2000].find((o) => d[o] === 0xE9);
+    if (bootAt === undefined) fail("Không thấy bootloader trong file.");
+    const chip = u16(d, bootAt + 12);
+    if (CHIPS[chip] && CHIPS[chip].boot !== bootAt) fail(`Bootloader ${chipName(chip)} trong file ở ${hex(bootAt)}, chip này cần ở ${hex(CHIPS[chip].boot)}.`);
+    const ota0 = findPart(table, "ota_0");
+    const app = ota0 || table.find((p) => p.type === 0);
+    const info = app && appInfo(d, app.offset);
+    if (!info) fail("Không thấy phần mềm ở phân vùng " + (app ? app.label + " (" + hex(app.offset) + ")" : "app") + " trong file.");
+    if (info.chip !== chip) fail(`Bootloader dành cho ${chipName(chip)} nhưng phần mềm dành cho ${chipName(info.chip)}.`);
+    const regions = ota0 ? ["otadata", "ota_0", "assets"].map((l) => findPart(table, l)).filter(Boolean) : [app];
+    const upd = regions.map((p) => {
+      const slice = d.subarray(Math.min(p.offset, d.length), Math.min(p.offset + p.size, d.length));
+      const data = p.label === "otadata" ? new Uint8Array(p.size).fill(0xFF).map((b, i) => i < slice.length ? slice[i] : b) : trimFF(slice);
+      return { file: p.label, address: p.offset, data, size: data.length };
+    }).filter((p) => p.size > 0);
+    const full = trimFF(d);
+    return {
+      name, kind: "full", chip, table, tableBytes: d.slice(0x8000, 0x8000 + 0xC00), info,
+      label: info.project + " " + info.version,
+      update: upd, updateSize: upd.reduce((a, p) => a + p.size, 0),
+      fullData: full, fullSize: full.length, parts: [{ size: full.length, update: false }],
+    };
+  }
+  const info = appInfo(d, 0);
+  if (!info) fail("File không có bảng phân vùng ở 0x8000, cũng không phải phần mềm ESP-IDF.");
+  return { name, kind: "app", chip: info.chip, info, label: info.project + " " + info.version, appData: d, updateSize: d.length, fullSize: 0, parts: [{ size: d.length, update: true }] };
+}
+function showLocal() {
+  const box = $("file-info");
+  box.hidden = !local && !localErr;
+  box.classList.toggle("fail", !!localErr);
+  box.innerHTML = "";
+  if (localErr) { box.append(Object.assign(document.createElement("b"), { textContent: "Không dùng được file này" }), Object.assign(document.createElement("span"), { textContent: localErr })); return; }
+  if (!local) return;
+  const i = local.info;
+  const rows = [
+    ["File", local.name + " · " + mb1(local.kind === "full" ? local.fullSize : local.appData.length)],
+    ["Chip", chipName(local.chip)],
+    ["Loại", local.kind === "full" ? "Ảnh đầy đủ" : "Chỉ phần mềm"],
+    ["Phần mềm", `${i.project} ${i.version} · build ${i.date} ${i.time}`],
+    ["SHA-256", picked.sha.slice(0, 16) + "…"],
+  ];
+  for (const [k, v] of rows) {
+    const r = document.createElement("div");
+    r.append(Object.assign(document.createElement("span"), { textContent: k }), Object.assign(document.createElement("b"), { textContent: v }));
+    box.append(r);
+  }
+}
+function notBin(f, d) {
+  const zip = /\.zip$/i.test(f.name) || (d && d[0] === 0x50 && d[1] === 0x4B && d[2] === 0x03 && d[3] === 0x04);
+  if (zip) return "Đây là file nén .zip. Bạn hãy giải nén rồi chọn file .bin bên trong.";
+  return /\.bin$/i.test(f.name) ? "" : "Trang chỉ nhận file .bin.";
+}
+async function pickFile(f) {
+  if (!f || running) return;
+  const d = /\.bin$/i.test(f.name) ? new Uint8Array(await f.arrayBuffer()) : null;
+  const bad = notBin(f, d);
+  if (bad) {
+    picked = null; local = null; localErr = bad;
+    log(`File ${f.name}: ${bad}`); showLocal();
+    $("drop-t").innerHTML = "<b>Chọn file .bin</b> hoặc kéo thả vào đây";
+    await refresh(); return;
+  }
+  picked = { d, name: f.name, sha: await sha256hex(d) };
+  local = null; localErr = "";
+  try { local = parseImage(d, f.name); log(`File ${f.name}: ${d.length} byte, ${chipName(local.chip)}, ${local.kind === "full" ? "ảnh đầy đủ" : "chỉ phần mềm"}, ${local.label}`); }
+  catch (e) { localErr = e.message; log(`File ${f.name}: ${e.message}`); }
+  showLocal();
+  $("drop-t").innerHTML = local ? "<b>Đổi file khác</b>" : "<b>Chọn file .bin</b> hoặc kéo thả vào đây";
+  await refresh();
+  if (local && openId === "file") advance();
+}
+async function fileParts(m) {
+  if (m === "full") { log(`Cài lần đầu từ file: ${local.fullSize} byte ở 0x0`); return [{ data: local.fullData, address: 0, file: local.name, size: local.fullSize }]; }
+  let onChip;
+  try { onChip = await readFlashSafe(0x8000, 0xC00); }
+  catch (e) { throw new FlashError("download", "Không đọc được bảng phân vùng trên mạch: " + (e.message || e), HINTS.sync); }
+  if (local.kind === "full") {
+    const same = onChip.length === local.tableBytes.length && onChip.every((b, i) => b === local.tableBytes[i]);
+    if (!same) throw new FlashError("download", "Bảng phân vùng trên mạch khác của file (mạch đang chạy firmware khác, hoặc bản cũ).", ["Chọn Cài lần đầu: xoá sạch rồi ghi cả file (nên bật sao lưu)."]);
+    return local.update.map((p) => ({ data: p.data, address: p.address, file: p.file, size: p.size }));
+  }
+  const table = parseTable(onChip, 0);
+  const app = findPart(table, "ota_0"), ota = findPart(table, "otadata");
+  if (app && ota) {
+    if (local.appData.length > app.size) throw new FlashError("download", `Phần mềm ${mb1(local.appData.length)} lớn hơn phân vùng ota_0 (${mb1(app.size)}).`);
+    return [{ data: new Uint8Array(ota.size).fill(0xFF), address: ota.offset, file: "otadata", size: ota.size }, { data: local.appData, address: app.offset, file: local.name, size: local.appData.length }];
+  }
+  const fac = table.find((p) => p.type === 0);
+  if (!fac) throw new FlashError("download", "Mạch chưa có bảng phân vùng: file chỉ có phần mềm thì không nạp được.", ["Dùng file đầy đủ (nạp ở 0x0) và chọn Cài lần đầu."]);
+  if (local.appData.length > fac.size) throw new FlashError("download", `Phần mềm ${mb1(local.appData.length)} lớn hơn phân vùng ${fac.label} (${mb1(fac.size)}).`);
+  log(`Ghi phần mềm vào ${fac.label} @ ${hex(fac.offset)}`);
+  return [{ data: local.appData, address: fac.offset, file: local.name, size: local.appData.length }];
+}
+$("file").addEventListener("change", (e) => pickFile(e.target.files[0]));
+const drop = $("drop");
+drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("drag"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("drag"));
+drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("drag"); pickFile(e.dataTransfer.files[0]); });
+
+// ---------- tải file, kiểm SHA-256
+async function sha256hex(buf) { const d = await crypto.subtle.digest("SHA-256", buf); return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join(""); }
+async function fetchPart(p, onBytes) {
+  const url = new URL(p.file, manifestBase);
+  if (p.sha256) url.searchParams.set("v", p.sha256.slice(0, 16));
+  const r = await fetch(url, { cache: "no-store" });
+  if (!r.ok) throw new FlashError("download", `Không tải được ${p.file} (HTTP ${r.status}).`);
+  const reader = r.body.getReader();
+  const chunks = []; let n = 0;
+  for (;;) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); n += value.length; if (onBytes) onBytes(value.length); }
+  const data = new Uint8Array(n); let o = 0;
+  for (const c of chunks) { data.set(c, o); o += c.length; }
+  if (n !== p.size) throw new FlashError("download", `${p.file} có ${n} byte, manifest ghi ${p.size}.`);
+  if (await sha256hex(data) !== p.sha256) throw new FlashError("download", `${p.file} không khớp SHA-256 (file hỏng hoặc bị thay).`);
+  log(`Tải ${p.file}: ${n} byte, SHA-256 khớp`);
+  return { data, address: parseInt(p.address, 16), file: p.file, size: n };
+}
+async function download(parts) {
+  const total = parts.reduce((a, p) => a + p.size, 0);
+  let got = 0; const t0 = performance.now(); const out = [];
+  for (const p of parts) out.push(await fetchPart(p, (n) => { got += n; progress("download", got / total); setDetail("download", `${mb1(got)} / ${mb1(total)}`); }));
+  speedLine(rate(got, performance.now() - t0));
+  return out;
+}
+// Cập nhật chỉ ghi app @ 0x10000, nên bảng phân vùng trên mạch phải là của Ting Box
+async function checkBoxTable() {
+  const p = manifest.parts.find((x) => parseInt(x.address, 16) === 0x8000);
+  if (!p) return;
+  const want = (await fetchPart(p)).data;
+  let onChip;
+  try { onChip = await readFlashSafe(0x8000, want.length); }
+  catch (e) { throw new FlashError("download", "Không đọc được bảng phân vùng trên mạch: " + (e.message || e), HINTS.sync); }
+  const same = onChip.length === want.length && onChip.every((b, i) => b === want[i]);
+  if (!same) throw new FlashError("download", "Mạch chưa chạy firmware Ting Box (bảng phân vùng khác), nên chưa cập nhật được.", ["Chọn Cài lần đầu: xoá sạch rồi ghi đủ (nên bật sao lưu)."]);
+  log("Bảng phân vùng trên mạch khớp Ting Box.");
+}
+
+class FlashError extends Error { constructor(step, msg, hints) { super(msg); this.step = step; this.hints = hints || []; } }
+const HINTS = {
+  port: ["Đổi cáp có truyền dữ liệu, cắm thẳng vào máy.", "Giữ BOOT, bấm RESET, thả BOOT rồi thử lại."],
+  busy: ["Đóng chương trình khác đang mở cổng (Arduino, esptool, tab nạp khác) rồi thử lại."],
+  sync: ["Giữ nút BOOT, bấm RESET, thả BOOT rồi bấm Thử lại.", "Thử cổng USB khác trên máy."],
+  net: ["Kiểm tra mạng rồi bấm Thử lại. Mạch chưa bị thay đổi gì."],
+  write: ["Mạch vẫn nạp lại được. Cắm lại cáp rồi bấm Thử lại.", "Nếu mạch không khởi động được nữa, chọn Cài lần đầu."],
+};
+
+// ---------- đọc flash (sao lưu, bảng phân vùng): không dùng loader.readFlash của esptool-js 0.7.0 (xem trang nạp tinggg.app)
+const READ_CHUNK = 1 << 20, READ_BLOCK = 0x100, READ_INFLIGHT = 1, READ_IDLE_MS = 5000, READ_TRIES = 3;
+const concatU8 = (a, b) => { const o = new Uint8Array(a.length + b.length); o.set(a); o.set(b, a.length); return o; };
+const u32le = (...v) => { const o = new Uint8Array(4 * v.length), d = new DataView(o.buffer); v.forEach((x, i) => d.setUint32(4 * i, x, true)); return o; };
+function hookTransport(t) {
+  let buf = t.buffer, waiters = [];
+  Object.defineProperty(t, "buffer", {
+    configurable: true, get: () => buf,
+    set: (v) => { buf = v; if (v.length && waiters.length) { const w = waiters; waiters = []; for (const f of w) f(); } },
+  });
+  t.waitData = (ms) => new Promise((res) => {
+    const done = () => { clearTimeout(timer); res(true); };
+    const timer = setTimeout(() => { waiters = waiters.filter((f) => f !== done); res(false); }, Math.max(0, ms));
+    waiters.push(done);
+  });
+  const read = t.read.bind(t);
+  t.read = async (timeout) => { if (timeout > 0 && !buf.length) await t.waitData(timeout); return read(timeout); };
+}
+async function readSlip(transport, idleMs) {
+  let raw = new Uint8Array(0), last = Date.now();
+  for (;;) {
+    if (transport.buffer.length) {
+      raw = raw.length ? concatU8(raw, transport.buffer) : transport.buffer;
+      transport.buffer = new Uint8Array(0);
+      last = Date.now();
+      if (raw[0] !== 0xC0) throw new Error("gói hỏng (đầu 0x" + raw[0].toString(16) + ")");
+      const end = raw.indexOf(0xC0, 1);
+      if (end > 0) {
+        if (end + 1 < raw.length) transport.buffer = concatU8(raw.subarray(end + 1), transport.buffer);
+        const enc = raw.subarray(1, end), out = new Uint8Array(enc.length);
+        let n = 0;
+        for (let i = 0; i < enc.length; i++) {
+          const c = enc[i];
+          if (c !== 0xDB) { out[n++] = c; continue; }
+          const x = enc[++i];
+          if (x === 0xDC) out[n++] = 0xC0;
+          else if (x === 0xDD) out[n++] = 0xDB;
+          else throw new Error("mã thoát SLIP hỏng");
+        }
+        return out.subarray(0, n);
+      }
+      continue;
+    }
+    const left = idleMs - (Date.now() - last);
+    if (left <= 0) throw new Error(`mạch không phản hồi quá ${idleMs / 1000} giây`);
+    await transport.waitData(left);
+  }
+}
+async function readChunk(addr, dst, onGot) {
+  const t = loader.transport;
+  await loader.checkCommand("read flash", loader.ESP_READ_FLASH, u32le(addr, dst.length, READ_BLOCK, READ_INFLIGHT));
+  let got = 0;
+  while (got < dst.length) {
+    const pkt = await readSlip(t, READ_IDLE_MS);
+    if (got + pkt.length > dst.length) throw new Error("mạch gửi thừa dữ liệu");
+    dst.set(pkt, got); got += pkt.length;
+    await t.write(u32le(got)); onGot(got);
+  }
+  const digest = await readSlip(t, READ_IDLE_MS);
+  const theirs = Array.from(digest, (b) => b.toString(16).padStart(2, "0")).join("");
+  const mine = SparkMD5.ArrayBuffer.hash(dst.slice().buffer);
+  if (digest.length !== 16 || theirs !== mine) throw new Error("MD5 đoạn không khớp");
+}
+async function reconnectLoader() {
+  log("Kết nối lại mạch…");
+  try { await loader.transport.disconnect(); } catch {}
+  loader.IS_STUB = false; loader.syncStubDetected = false; loader.securityInfoCache = null;
+  await loader.main();
+}
+async function readFlashSafe(addr, size, onProgress = () => {}) {
+  const out = new Uint8Array(size);
+  for (let done = 0; done < size; ) {
+    const len = Math.min(READ_CHUNK, size - done);
+    for (let attempt = 1; ; attempt++) {
+      try { await readChunk(addr + done, out.subarray(done, done + len), (got) => onProgress(done + got, size)); break; }
+      catch (e) { if (attempt >= READ_TRIES) throw e; log(`Đọc lại đoạn ${hex(addr + done)} (lần ${attempt + 1}/${READ_TRIES}): ${e.message || e}`); await reconnectLoader(); }
+    }
+    done += len;
+  }
+  return out;
+}
+
+function okSteps() {
+  const li = ["Bạn có thể rút cáp; thiết bị đã tự khởi động lại."];
+  if (!isFile()) li.push("Cắm Ting Box vào cổng USB trên xe, mở app Ting Car trên iPhone rồi bấm <b>Tìm thiết bị</b>. App thấy là tự ghép, không cần nhập mã.");
+  else li.push("Nếu đây là Ting Box: mở app Ting Car, bấm <b>Tìm thiết bị</b> để ghép.");
+  $("ok-steps").innerHTML = li.map((x) => `<li>${x}</li>`).join("");
+}
+
+// ---------- tiến trình chính
+let loader = null, transport = null;
+async function closePort() { try { if (transport) await transport.disconnect(); } catch (e) {} transport = null; loader = null; }
+function saveBackup(data, mac) {
+  const d = new Date();
+  const stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0") + "-" + String(d.getHours()).padStart(2, "0") + String(d.getMinutes()).padStart(2, "0");
+  const name = `sao-luu-${isFile() ? fileChip().name.toLowerCase() : BOARD_ID}-${(mac || "mach").replace(/:/g, "")}-${stamp}.bin`;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([data], { type: "application/octet-stream" }));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  return name;
+}
+async function resetIntoApp() {
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  try {
+    await transport.setDTR(false); await transport.setRTS(true); await wait(200); await transport.setRTS(false); await wait(200);
+    log("Khởi động lại qua chân RTS (EN).");
+  } catch (e) { log("Cổng đóng khi chip khởi động lại: " + (e.message || e)); }
+}
+
+async function flash() {
+  const m = radio("mode");
+  const backup = m === "full" && $("backup").checked;
+  resetSteps(m, backup);
+  showRun(true);
+  running = true; paint();
+  document.querySelectorAll("input[name=mode], #backup, #file").forEach((el) => el.disabled = true);
+  let wake = null;
+  try { wake = await navigator.wakeLock?.request("screen"); } catch (e) {}
+  let current = "connect";
+  try {
+    setStep("connect", "active");
+    let port;
+    try { port = await navigator.serial.requestPort(); }
+    catch (e) {
+      if (e.name === "NotFoundError") { log("Chưa chọn cổng."); resetSteps(m, backup); showRun(false); return; }
+      throw new FlashError("connect", "Không mở được hộp chọn cổng: " + e.message, HINTS.port);
+    }
+    transport = new Transport(port, false);
+    hookTransport(transport);
+    loader = new ESPLoader({ transport, baudrate: FAM.baud, terminal, debugLogging: false, serialOptions: { bufferSize: 1 << 20 } });
+    log(`Đang kết nối với mạch (${isFile() ? "file " + local.name + ", " + fileChip().name : FAM.name})…`);
+    let desc;
+    try { desc = await loader.main(); }
+    catch (e) {
+      const em = String(e && e.message || e);
+      if (/open|busy|InvalidState|NetworkError|access/i.test(em)) throw new FlashError("connect", "Cổng đang bận hoặc không mở được: " + em, HINTS.busy);
+      throw new FlashError("connect", "Mạch không vào chế độ nạp: " + em, HINTS.sync);
+    }
+    setStep("connect", "done", "Đã kết nối");
+
+    current = "chip";
+    setStep("chip", "active");
+    const mac = await loader.chip.readMac(loader).catch(() => "");
+    const flashSize = await loader.detectFlashSize().catch(() => undefined);
+    const dev = $("device"); dev.innerHTML = "";
+    for (const [k, v] of [["Chip", desc], ["Flash", flashSize || "?"], ["MAC", mac]]) {
+      if (!v) continue;
+      const s = document.createElement("span");
+      s.append(k + " ", Object.assign(document.createElement("b"), { textContent: v }));
+      dev.append(s);
+    }
+    dev.hidden = false;
+    log(`Mạch: ${desc}, flash ${flashSize}, MAC ${mac}`);
+    const devChip = loader.chip.CHIP_NAME;
+    const wantChip = manifest.chip || FAM.chip;
+    if (devChip !== wantChip) {
+      if (isFile()) throw new FlashError("chip", `Mạch đang cắm là ${devChip}, file dành cho ${wantChip}.`, ["Chọn file dành cho chip này, hoặc cắm đúng mạch."]);
+      throw new FlashError("chip", `Đây là ${devChip}, không phải ${wantChip}. Ting Box dùng ESP32-S3.`, ["Cắm đúng mạch ESP32-S3, hoặc dùng tab File .bin riêng cho mạch khác."]);
+    }
+    if (isFile()) {
+      if (flashSize && local.kind === "full" && local.fullSize > flashBytes(flashSize)) throw new FlashError("chip", `File ${mb1(local.fullSize)} lớn hơn flash ${flashSize} của mạch.`, ["File này dành cho mạch có flash lớn hơn."]);
+    } else {
+      const wantFlash = manifest.flash_size || FAM.flash;
+      if (flashSize && wantFlash && flashSize !== wantFlash) throw new FlashError("chip", `Flash ${flashSize}, cần ${wantFlash}.`, [`Ting Box cần mạch ESP32-S3 có flash ${wantFlash.replace("MB", " MB")}.`]);
+    }
+    setStep("chip", "done", `${devChip} · ${flashSize || "?"}`);
+
+    if (backup) {
+      current = "backup";
+      setStep("backup", "active");
+      const size = flashBytes(flashSize || (isFile() ? "4MB" : FAM.flash));
+      const t0 = performance.now();
+      const data = await readFlashSafe(0, size, (got, total) => {
+        progress("backup", got / total);
+        setDetail("backup", `${mb1(got)} / ${mb1(total)}`);
+        const ms = performance.now() - t0;
+        speedLine([rate(got, ms), eta(total - got, got, ms)].filter(Boolean).join(" · "));
+      });
+      const name = saveBackup(data, mac);
+      setStep("backup", "done", "Đã tải " + name);
+      log("Đã lưu bản sao lưu: " + name);
+    }
+
+    current = "download";
+    setStep("download", "active");
+    const fromFile = manifest.variant === "file";
+    let files;
+    if (fromFile) files = await fileParts(m);
+    else {
+      if (m === "update") await checkBoxTable();
+      files = await download(manifest.parts.filter((p) => m === "full" || p.update));
+    }
+    setStep("download", "done", `${files.length} file · ${mb1(files.reduce((a, x) => a + x.size, 0))}`);
+
+    current = m === "full" ? "erase" : "write";
+    if (m === "full") setStep("erase", "active", isFile() ? "≈ 10–40 giây" : "≈ 20–40 giây");
+    else setStep("write", "active");
+    const totalBytes = files.reduce((a, x) => a + x.size, 0);
+    const before = files.map((x, i) => files.slice(0, i).reduce((a, g) => a + g.size, 0));
+    let verified = 0, wStart = 0, lastIndex = -1;
+    onTerminal = (s) => {
+      if (s.includes("Hash of data verified")) {
+        verified++;
+        setDetail("verify", `${verified}/${files.length} file khớp`);
+        if (verified === files.length) setStep("verify", "done");
+      }
+    };
+    setStep("verify", "wait", `0/${files.length} file`);
+    await loader.writeFlash({
+      fileArray: files.map((x) => ({ data: x.data, address: x.address })),
+      flashSize: "keep", flashMode: "keep", flashFreq: "keep",
+      eraseAll: m === "full", compress: true,
+      reportProgress: (i, sent, total) => {
+        if (current === "erase") { setStep("erase", "done", "Đã xoá"); current = "write"; setStep("write", "active"); }
+        if (!wStart) wStart = performance.now();
+        if (i !== lastIndex) { lastIndex = i; if (i > 0 && verified < i) setStep("verify", "active"); }
+        const frac = total ? sent / total : 0;
+        const doneBytes = before[i] + files[i].size * frac;
+        progress("write", doneBytes / totalBytes);
+        setDetail("write", `${files[i].file} · ${Math.floor(frac * 100)}%`);
+        $("now").textContent = `Đang ghi ${files[i].file} (${i + 1}/${files.length})`;
+        const ms = performance.now() - wStart;
+        speedLine([`${mb1(doneBytes)} / ${mb1(totalBytes)}`, rate(doneBytes, ms), eta(totalBytes - doneBytes, doneBytes, ms)].filter(Boolean).join(" · "));
+      },
+      calculateMD5Hash: (image) => SparkMD5.ArrayBuffer.hash(image.buffer.slice(image.byteOffset, image.byteOffset + image.byteLength)),
+    });
+    onTerminal = null;
+    setStep("write", "done", `${files.length} file · ${mb1(totalBytes)}`);
+    if (verified === files.length) setStep("verify", "done", `${verified}/${files.length} file khớp`);
+    else throw new FlashError("verify", "Không thấy xác nhận MD5 cho mọi file.", HINTS.write);
+
+    current = "reset";
+    setStep("reset", "active");
+    await resetIntoApp();
+    setStep("reset", "done", "Thiết bị đang khởi động");
+    await closePort();
+    $("bar").classList.add("done");
+    $("now").textContent = "Xong";
+    speedLine("");
+    $("ok-t").textContent = fromFile ? "Đã nạp " + manifest.name : (m === "full" ? "Cài xong " : "Đã cập nhật lên ") + manifest.name + " " + manifest.version;
+    okSteps();
+    $("ok").hidden = false;
+    log("Xong.");
+  } catch (e) {
+    onTerminal = null;
+    const step = e.step || current;
+    console.error(e);
+    log("LỖI: " + (e.message || e));
+    setStep(step, "error");
+    $("bar").classList.add("err");
+    $("now").textContent = "Dừng ở bước: " + stepEl(step).querySelector(".lbl").textContent;
+    $("bad-msg").textContent = e.message || String(e);
+    const hints = e.hints && e.hints.length ? e.hints : (step === "write" || step === "erase" || step === "verify") ? HINTS.write : step === "download" ? HINTS.net : HINTS.sync;
+    $("bad-hints").innerHTML = "";
+    for (const h of hints) $("bad-hints").append(Object.assign(document.createElement("li"), { textContent: h }));
+    $("bad").hidden = false;
+    $("logbox").open = true;
+    await closePort();
+  } finally {
+    running = false;
+    if (wake) wake.release().catch(() => {});
+    document.querySelectorAll("input[name=mode], #backup, #file").forEach((el) => el.disabled = false);
+    refresh();
+  }
+}
+
+// ---------- sự kiện
+document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => setMode(t.dataset.mode)));
+$("file-next").addEventListener("click", () => { if (local) advance(); });
+$("confirm").addEventListener("click", () => { confirmed = true; updateGo(); advance(); });
+document.querySelectorAll("[data-edit]").forEach((el) => el.addEventListener("click", () => openStep(el.dataset.edit)));
+document.querySelectorAll(".wz-head").forEach((h) => h.addEventListener("click", (e) => {
+  const id = h.closest("[data-wiz]").dataset.wiz;
+  if (!e.target.closest("button") && h.closest(".done")) openStep(id);
+}));
+document.querySelectorAll("input[name=mode]").forEach((r) => r.addEventListener("change", () => { $("backup-row").hidden = radio("mode") !== "full"; }));
+$("go").addEventListener("click", () => { if (!$("go").disabled) flash(); });
+$("retry").addEventListener("click", () => { if (!running && usable && (confirmed || isFile())) flash(); });
+$("again").addEventListener("click", () => { resetSteps(radio("mode"), $("backup").checked); showRun(false); });
+$("back").addEventListener("click", () => { showRun(false); });
+window.addEventListener("beforeunload", (e) => { if (running) { e.preventDefault(); e.returnValue = ""; } });
+
+resetSteps("update", false);
+init();
+</script></body></html>
