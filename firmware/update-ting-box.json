@@ -1,0 +1,14 @@
+{
+  "version": "0.2.13",
+  "url": "https://car.tinggg.app/firmware/0.2.13/ting-box-0.2.13.bin",
+  "size": 756816,
+  "ota": {
+    "product": "ting-box",
+    "sha256": "7e51c1a7f50be9d20d2e96037314316b230b2e15267bce29dfcf1a0b42af1dc8",
+    "sig": "b18f1eb251081670ef4d651cd2095e9521c7438e32d1f45f1dc3e898647f7fb683e7addd49b61d135352be0a17afba6bb45112829c45cd063ca4ce06bf69b571"
+  },
+  "notes": {
+    "vi": "Dọn lại phần xử lý dẫn đường bên trong thiết bị. Không có chức năng mới.",
+    "en": "Tidies up how the device handles navigation. No new features."
+  }
+}
