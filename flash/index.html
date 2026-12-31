@@ -349,7 +349,6 @@ main.nap { max-width: 800px; padding-block: clamp(24px, 4vw, 44px) 56px; }
 .nap-top .lead { margin: 10px 0 0; font-size: 17px; color: var(--muted); }
 
 button { border: 0; font-family: inherit; }
-.linkbtn { font: inherit; font-weight: 600; color: var(--navy); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 .btn[disabled] { opacity: .5; cursor: not-allowed; }
 code { font: .88em var(--mono); background: rgba(28,30,34,.07); padding: 1px 6px; border-radius: 6px; }
 
@@ -875,17 +874,22 @@ async function download(parts) {
   speedLine(rate(got, performance.now() - t0));
   return out;
 }
-// Cập nhật chỉ ghi app @ 0x10000, nên bảng phân vùng trên mạch phải là của Ting Box
-async function checkBoxTable() {
-  const p = manifest.parts.find((x) => parseInt(x.address, 16) === 0x8000);
-  if (!p) return;
+// Cập nhật ghi gì, theo thứ tự nào: xem bảng phân vùng trên mạch là của bản này hay của bản trước
+const at = (p) => parseInt(p.address, 16);
+async function updateParts() {
+  const order = [0x10000, 0x300000, 0x8000, 0];
+  const parts = [...manifest.parts].sort((a, b) => order.indexOf(at(a)) - order.indexOf(at(b)));
+  const p = parts.find((x) => at(x) === 0x8000);
+  const app = parts.filter((x) => x.update);
+  if (!p) return app;
   const want = (await fetchPart(p)).data;
   let onChip;
   try { onChip = await readFlashSafe(0x8000, want.length); }
   catch (e) { throw new FlashError("download", "Không đọc được bảng phân vùng trên mạch: " + (e.message || e), HINTS.sync); }
-  const same = onChip.length === want.length && onChip.every((b, i) => b === want[i]);
-  if (!same) throw new FlashError("download", "Mạch chưa chạy firmware Ting Box (bảng phân vùng khác), nên chưa cập nhật được.", ["Chọn Cài lần đầu: xoá sạch rồi ghi đủ (nên bật sao lưu)."]);
-  log("Bảng phân vùng trên mạch khớp Ting Box.");
+  if (onChip.length === want.length && onChip.every((b, i) => b === want[i])) { log("Bảng phân vùng trên mạch khớp Ting Box."); return app; }
+  if (!(manifest.tables_before || []).includes(await sha256hex(onChip))) throw new FlashError("download", "Mạch chưa chạy firmware Ting Box (bảng phân vùng khác), nên chưa cập nhật được.", ["Chọn Cài lần đầu: xoá sạch rồi ghi đủ (nên bật sao lưu)."]);
+  log("Mạch còn bảng phân vùng của bản trước: ghi thêm bảng mới và bootloader, giữ nguyên cài đặt.");
+  return parts;
 }
 
 class FlashError extends Error { constructor(step, msg, hints) { super(msg); this.step = step; this.hints = hints || []; } }
@@ -1086,10 +1090,7 @@ async function flash() {
     const fromFile = manifest.variant === "file";
     let files;
     if (fromFile) files = await fileParts(m);
-    else {
-      if (m === "update") await checkBoxTable();
-      files = await download(manifest.parts.filter((p) => m === "full" || p.update));
-    }
+    else files = await download(m === "full" ? manifest.parts : await updateParts());
     setStep("download", "done", `${files.length} file · ${mb1(files.reduce((a, x) => a + x.size, 0))}`);
 
     current = m === "full" ? "erase" : "write";
